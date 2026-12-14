@@ -5,7 +5,7 @@ name: Build and deploy Extension
 on: [push, pull_request]
 
 env:
-  NODE_VERSION: '20.x'
+  NODE_VERSION: '24.x'
 
 jobs:
   build:
