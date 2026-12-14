@@ -274,7 +274,11 @@
                         "ast",
                         "term",
                         "nef3",
-                        "nefdbg"
+                        "nefdbg",
+                        "obj",
+                        "pov",
+                        "wrl",
+                        "param"
                     ],
                     "default": "stl",
                     "markdownDescription": "Preferred file extension to use when exporting using the **Export Model** button in the editor title bar. Set to `none` to select the file extension each time."
