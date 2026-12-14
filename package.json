@@ -270,6 +270,7 @@
                         "dxf",
                         "svg",
                         "png",
+                        "pdf",
                         "echo",
                         "ast",
                         "term",
