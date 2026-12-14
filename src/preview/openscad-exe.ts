@@ -25,8 +25,40 @@ const pathByPlatform = {
     Windows_NT: String.raw`C:\Program Files\Openscad\openscad.exe`,
 } as const;
 
+export interface OpenscadVersionRequirement {
+    major: number;
+    minor: number;
+}
+
+export class OpenscadVersion {
+    public readonly major?: number;
+    public readonly minor?: number;
+    public readonly suffix?: string;
+
+    public constructor(public readonly raw: string) {
+        const match = raw.match(/^(\d+)\.(\d+)(.*)$/);
+        if (match) {
+            this.major = Number(match[1]);
+            this.minor = Number(match[2]);
+            this.suffix = match[3];
+        }
+    }
+
+    public isAtLeast(requirement: OpenscadVersionRequirement): boolean {
+        if (this.major === undefined || this.minor === undefined) {
+            return false;
+        }
+
+        return (
+            this.major > requirement.major ||
+            (this.major === requirement.major &&
+                this.minor >= requirement.minor)
+        );
+    }
+}
+
 export interface OpenscadExecutable {
-    version: string;
+    version: OpenscadVersion;
     filePath: string;
     arguments_: string[];
 }
@@ -143,7 +175,7 @@ export class OpenscadExecutableManager {
                 version = 'unknown';
             }
             this.openscadExecutable = {
-                version: version,
+                version: new OpenscadVersion(version),
                 filePath: openscadPath,
                 arguments_: this.arguments_,
             };
