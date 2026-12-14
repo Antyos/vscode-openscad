@@ -1,0 +1,8 @@
+allowBuilds:
+  '@playwright/browser-chromium': false
+  '@vscode/vsce-sign': true
+  keytar: true
+  playwright: true
+minimumReleaseAgeExclude:
+  - eslint-plugin-unicorn@81.0.2
+  - node-html-parser@9.0.21
