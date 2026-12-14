@@ -16,3 +16,6 @@ tsconfig.tsbuildinfo
 
 # Extension releases
 *.vsix
+
+# Misc.
+.tsupgrader
