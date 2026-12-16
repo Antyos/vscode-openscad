@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- Syntax-based code folding for modules, code blocks, arrays and parameter lists.
+- Folding for multiline comments and consecutive single-line comments.
+- Support for nested `// #region` and `// #endregion` folding regions.
+- `openscad.regions.enabled` configuration for enabling and disabling region folding and highlighting.
+- `openscad.regionForeground` theme color for customizing region markers.
+- Unit tests for tokenization, parsing, folding, and document caching.
+
 ## [[1.3.2](https://github.com/Antyos/vscode-openscad/releases/tag/v1.3.2)] - (2025-01-30)
 
 ### Added

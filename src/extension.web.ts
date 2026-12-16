@@ -8,6 +8,7 @@
 import * as vscode from 'vscode';
 
 import { Cheatsheet } from 'src/cheatsheet/cheatsheet-panel';
+import { registerFolding } from './folding/folding-provider';
 import { LoggingService } from './logging-service';
 
 const extensionName = process.env.EXTENSION_NAME || 'antyos.openscad';
@@ -61,6 +62,8 @@ export function activate(context: vscode.ExtensionContext): void {
         unsupportedWebCommand('openscad.autoKill'),
         unsupportedWebCommand('openscad.killAll'),
     ];
+
+    registerFolding(context);
 
     // Register commands, event listeners, and status bar item
     context.subscriptions.push(

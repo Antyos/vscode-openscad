@@ -211,6 +211,18 @@
                 "path": "./syntaxes/scad.tmLanguage.json"
             }
         ],
+        "colors": [
+            {
+                "id": "openscad.regionForeground",
+                "description": "Text color of OpenSCAD region opening and closing comments.",
+                "defaults": {
+                    "dark": "textLink.foreground",
+                    "light": "textLink.foreground",
+                    "highContrast": "editor.foreground",
+                    "highContrastLight": "editor.foreground"
+                }
+            }
+        ],
         "configuration": {
             "title": "OpenSCAD",
             "properties": {
@@ -341,6 +353,12 @@
                     "default": true,
                     "markdownDescription": "Show **Export Model** command in context menus."
                 },
+                "openscad.regions.enabled": {
+                    "type": "boolean",
+                    "default": true,
+                    "scope": "resource",
+                    "markdownDescription": "Enable folding and highlighting of `#region` and `#endregion` comments"
+                },
                 "openscad.cheatsheet.displayInStatusBar": {
                     "type": "string",
                     "enum": [
@@ -401,6 +419,7 @@
     },
     "scripts": {
         "test-web": "vscode-test-web --browserType=chromium --extensionDevelopmentPath=. --extensionTestsPath=dist/web/test/suite/index.js",
+        "test-unit": "ts-node src/test/run-unit-tests.ts",
         "pretest": "pnpm run compile-web",
         "vscode:prepublish": "pnpm run package",
         "lint": "eslint -c .eslintrc.json --ext .ts src",
