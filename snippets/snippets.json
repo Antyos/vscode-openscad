@@ -1,10 +1,4 @@
 {
-	"ass": {
-		"prefix": "ass",
-		"body": "assign (${1:x} = ${2:0}) {\r\n\t${}$0\r\n}\r\n",
-		"description": "assign",
-		"scope": "source.scad"
-	},
 	"cir": {
 		"prefix": "cir",
 		"body": "circle(r=${1:10});",
@@ -73,7 +67,7 @@
 	},
 	"is": {
 		"prefix": "is",
-		"body": "import_stl(\"${1:filename.stl}\", convexity=${2:10});",
+		"body": "import(\"${1:filename.stl}\", convexity=${2:10});",
 		"description": "import_stl",
 		"scope": "source.scad"
 	},
@@ -93,6 +87,12 @@
 		"prefix": "le",
 		"body": "linear_extrude(height=${1:10}, center=${2:true}, convexity=${3:10}, twist=${4:0}) {\r\n\t${0}\r\n}",
 		"description": "linear_extrude",
+		"scope": "source.scad"
+	},
+	"let": {
+		"prefix": "let",
+		"body": "let (${1:x} = ${2:0}) {\r\n\t${}$0\r\n}\r\n",
+		"description": "let",
 		"scope": "source.scad"
 	},
 	"mink": {
