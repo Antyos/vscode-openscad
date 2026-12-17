@@ -70,7 +70,7 @@ const browserConfig: Configuration = {
     target: 'webworker',
     entry: {
         'extension.web': './src/extension.web.ts',
-        // 'test/suite/index': './src/web/test/suite/index.ts',
+        'test/suite/index': './src/web/test/suite/index.ts',
     },
     resolve: {
         ...nodeConfig.resolve,

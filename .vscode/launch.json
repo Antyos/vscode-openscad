@@ -42,16 +42,14 @@
         {
             "name": "Extension Tests",
             "type": "extensionHost",
-            "debugWebWorkerHost": true,
             "request": "launch",
             "args": [
                 "--disable-extensions",
                 "--extensionDevelopmentPath=${workspaceFolder}",
-                "--extensionDevelopmentKind=web",
-                "--extensionTestsPath=${workspaceFolder}/node/test/index",
+                "--extensionTestsPath=${workspaceFolder}/dist/test/suite/index.js",
             ],
-            "outFiles": ["${workspaceFolder}/dist/node/test/**/*.js"],
-            "preLaunchTask": "npm: watch",
+            "outFiles": ["${workspaceFolder}/dist/test/**/*.js"],
+            "preLaunchTask": "npm: compile-tests",
         },
     ],
 }
