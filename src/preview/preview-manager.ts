@@ -10,9 +10,9 @@ import * as vscode from 'vscode';
 
 import { DEFAULT_CONFIG, ScadConfig } from 'src/config';
 import {
-    ExportExtensionsForSave,
     ExportFileExtension,
-    ExportFileExtensionList,
+    getExportExtensionsForSave,
+    getExportFileExtensionList,
 } from 'src/export/export-file-extensions';
 import { VariableResolver } from 'src/export/variable-resolver';
 import { LoggingService } from 'src/logging-service';
@@ -112,9 +112,14 @@ export class PreviewManager {
             !fileExtension ||
             (fileExtension === 'auto' &&
                 this.config.preferredExportFileExtension === 'none');
+
+        const exportFileExtensionList = getExportFileExtensionList(
+            this.openscadExecutableManager.executable
+        );
+        
         if (promptForFileExtension) {
             const pick = await vscode.window.showQuickPick(
-                ExportFileExtensionList,
+                exportFileExtensionList,
                 { placeHolder: 'Select file extension for export' }
             );
             return <ExportFileExtension | undefined>pick;
@@ -124,6 +129,11 @@ export class PreviewManager {
             return <ExportFileExtension>(
                 this.config.preferredExportFileExtension
             );
+        }
+        else if (!(fileExtension in exportFileExtensionList)) {
+            const message = `Invalid file extension: "${fileExtension}" for OpenSCAD version ${this.openscadExecutableManager.executable?.version.raw ?? 'unknown'}.`;
+            this.loggingService.logError(message);
+            vscode.window.showErrorMessage(message);
         }
         return fileExtension;
     }
@@ -482,7 +492,9 @@ export class PreviewManager {
         // Open save dialogue
         return await vscode.window.showSaveDialog({
             defaultUri: resourceNewExtension,
-            filters: ExportExtensionsForSave,
+            filters: getExportExtensionsForSave(
+                this.openscadExecutableManager.executable
+            ),
         });
     }
 

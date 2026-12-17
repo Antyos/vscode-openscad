@@ -270,11 +270,16 @@
                         "dxf",
                         "svg",
                         "png",
+                        "pdf",
                         "echo",
                         "ast",
                         "term",
                         "nef3",
-                        "nefdbg"
+                        "nefdbg",
+                        "obj",
+                        "pov",
+                        "wrl",
+                        "param"
                     ],
                     "default": "stl",
                     "markdownDescription": "Preferred file extension to use when exporting using the **Export Model** button in the editor title bar. Set to `none` to select the file extension each time."
@@ -400,14 +405,16 @@
         ]
     },
     "scripts": {
+        "test": "pnpm run compile-tests && node ./dist/test/run-test.js",
         "test-web": "vscode-test-web --browserType=chromium --extensionDevelopmentPath=. --extensionTestsPath=dist/web/test/suite/index.js",
-        "pretest": "pnpm run compile-web",
+        "pretest": "pnpm run compile",
         "vscode:prepublish": "pnpm run package",
         "lint": "eslint -c eslint.config.mjs src",
         "format": "prettier --config .prettierrc.json --write ./src/**/*.ts && eslint -c eslint.config.mjs src --fix",
         "clean": "del-cli dist",
         "compile": "webpack",
         "compile-clean": "pnpm run clean && pnpm run compile",
+        "compile-tests": "tsc -p .",
         "watch": "webpack --watch",
         "package": "webpack --mode production --devtool hidden-source-map",
         "update-grammar": "js-yaml syntaxes/scad.yaml-tmLanguage > syntaxes/scad.tmLanguage.json",
