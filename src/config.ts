@@ -21,6 +21,7 @@ export interface ScadConfig {
     colorScheme?: string;
     openToSide?: string;
     logLevel?: LogLevel;
+    regionsEnabled?: boolean;
 }
 
 // Reflects the defaults configuration in package.json
@@ -38,4 +39,5 @@ export const DEFAULT_CONFIG: Required<ScadConfig> = {
     displayInStatusBar: 'openDoc',
     colorScheme: 'auto',
     openToSide: 'beside',
+    regionsEnabled: true,
 };

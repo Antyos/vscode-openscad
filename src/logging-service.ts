@@ -1,5 +1,7 @@
 import { window } from 'vscode';
 
+import type { ObjectValues } from './types';
+
 const LOG_LEVEL = {
     DEBUG: 'DEBUG',
     INFO: 'INFO',
@@ -7,8 +9,6 @@ const LOG_LEVEL = {
     ERROR: 'ERROR',
     NONE: 'NONE',
 } as const;
-
-type ObjectValues<T> = T[keyof T];
 
 export type LogLevel = ObjectValues<typeof LOG_LEVEL>;
 

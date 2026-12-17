@@ -16,6 +16,8 @@ This extension features:
 - Preview and Export buttons to Preview/Export files with a single click
 - Snippets
 - Built-in access to the OpenSCAD cheatsheet
+- Code folding for modules, code blocks, arrays, parameter lists and comments
+- Configurable region folding and highlighting
 
 ## Highlighting comparison
 
@@ -30,6 +32,44 @@ Code: <https://files.openscad.org/examples/Basics/intersection.html>
 Highlights customizer keywords in comments! As of OpenSCAD v2019.5, OpenSCAD itself does not currently do this.
 
 ![customizer-highlights](media/screenshots/customizer-highlights.png)
+
+## Code Folding
+
+The extension supports folding of multiline code blocks, module declarations, arrays, parameter lists, block comments and consecutive single-line comments.
+
+Folding is based on OpenSCAD syntax and works independently of indentation.
+
+![Code Folding](media/screenshots/code-folding.gif)
+
+### Regions
+
+use `// #region` and `// #endregion` comments to create custom folding regions. Regions can be named and nested.
+
+Whitespace between the `//` and the region marker is optional. Both `//#region` and `// #region` are supported.
+
+Region markers must appear on their own line. Leading whitespace is allowed.
+
+Region folding and highlighting are enabled by default. To disable them, add the following to your `settings.json` file:
+
+``` json
+{
+    "openscad.regions.enabled": false
+}
+```
+
+### Region Colors
+
+Region markers use the current theme's text link color by default, except in high contrast themes where the editor foreground color is used.
+
+You can customize the color through `workbench.colorCustomizations` in your `settings.json` file:
+
+``` json
+{
+    "workbench.colorCustomizations": {
+        "openscad.regionForeground": "#C586C0"
+    }
+}
+```
 
 ## Preview Files
 
@@ -108,6 +148,16 @@ If you would like to contribute, here's what you can do:
 3. Run `pnpm install` to download node modules
 4. Make changes
 5. Submit a pull request!
+
+### Running Unit Tests
+
+Run the unit tests from the repository root:
+
+```sh
+pnpm run test-unit
+```
+
+Unit tests are located in `src/test/unit/` and can be run without launching the VS Code Extension Development Host.
 
 ### Contributing to the Grammar
 

@@ -4,6 +4,13 @@
 
 ### Added
 
+- Syntax-based code folding for modules, code blocks, arrays and parameter lists.
+- Folding for multiline comments and consecutive single-line comments.
+- Support for nested `// #region` and `// #endregion` folding regions.
+- `openscad.regions.enabled` configuration for enabling and disabling region folding and highlighting.
+- `openscad.regionForeground` theme color for customizing region markers.
+- Unit tests for tokenization, parsing, folding, and document caching.
+
 ### Fixed
 
 - Version-aware export formats for OpenSCAD 2026.11 and newer, including `.obj`,
