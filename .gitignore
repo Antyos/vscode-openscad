@@ -3,6 +3,8 @@ node_modules/
 out/
 dist/
 tsconfig.tsbuildinfo
+.vscode-test
+.vscode-test-web
 
 # Workspace settings
 .vscode/settings.json
