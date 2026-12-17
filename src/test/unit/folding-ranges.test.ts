@@ -6,7 +6,7 @@
 
 import * as assert from 'assert';
 
-import { type TypedFoldRange, FOLD_KIND } from '../../folding/fold-range';
+import { FOLD_KIND, type TypedFoldRange } from '../../folding/fold-range';
 import { findFoldingRanges } from '../../folding/folding-ranges';
 import { TestDocument } from '../helpers/test-document';
 

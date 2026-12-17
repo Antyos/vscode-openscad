@@ -8,7 +8,7 @@ import { findBracketPairs } from '../parser/bracket-parser';
 import type { SourceDocument } from '../parser/source-document';
 import { findBracketFolds } from './bracket-folding';
 import { findCommentFolds } from './comment-folding';
-import { type TypedFoldRange, FOLD_KIND } from './fold-range';
+import { FOLD_KIND, type TypedFoldRange } from './fold-range';
 import { normalizeFoldingRanges } from './folding-normalizer';
 import { findRegionMarkers, pairRegionMarkers } from './region-parser';
 

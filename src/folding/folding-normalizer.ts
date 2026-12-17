@@ -4,7 +4,7 @@
  * Resolves duplicate and conflicting folding ranges.
  *----------------------------------------------------------------------------*/
 
-import { type TypedFoldRange, FOLD_KIND } from './fold-range';
+import { FOLD_KIND, type TypedFoldRange } from './fold-range';
 
 /** Folding precedence, with lower values taking priority */
 const foldPriority = [

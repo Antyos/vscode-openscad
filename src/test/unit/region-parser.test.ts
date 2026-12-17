@@ -7,9 +7,9 @@
 import * as assert from 'assert';
 
 import {
-    type RegionMarker,
     findRegionMarkers,
     pairRegionMarkers,
+    type RegionMarker,
 } from '../../folding/region-parser';
 import { TestDocument } from '../helpers/test-document';
 

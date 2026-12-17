@@ -6,7 +6,7 @@
 
 import * as assert from 'assert';
 
-import { type TokenKind, TOKEN_KIND, tokenize } from '../../parser/tokenizer';
+import { TOKEN_KIND, tokenize, type TokenKind } from '../../parser/tokenizer';
 
 function assertSingleToken(source: string, kind: TokenKind): void {
     assert.deepStrictEqual(tokenize(source), [

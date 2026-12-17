@@ -4,13 +4,11 @@
  * Discovers and executes unit tests independently of the VS Code environment.
  *----------------------------------------------------------------------------*/
 
-/* eslint-disable unicorn/prefer-module */
-
 import * as fs from 'fs';
+import Mocha from 'mocha';
 import * as path from 'path';
-import Mocha = require('mocha');
 
-// Creat eh Mocha test runner
+// Create the Mocha test runner
 const mocha = new Mocha({
     ui: 'tdd',
     color: true,

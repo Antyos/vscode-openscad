@@ -8,7 +8,7 @@ import * as vscode from 'vscode';
 
 import { DEFAULT_CONFIG } from 'src/config';
 import { VSCodeDocument } from 'src/vscode-document';
-import { type FoldKind, FOLD_KIND } from './fold-range';
+import { FOLD_KIND, type FoldKind } from './fold-range';
 import { findFoldingRanges } from './folding-ranges';
 import { registerRegionHighlighting } from './region-highlighter';
 

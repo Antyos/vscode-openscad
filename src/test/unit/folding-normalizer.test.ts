@@ -7,9 +7,9 @@
 import * as assert from 'assert';
 
 import {
+    FOLD_KIND,
     type FoldKind,
     type TypedFoldRange,
-    FOLD_KIND,
 } from '../../folding/fold-range';
 import { normalizeFoldingRanges } from '../../folding/folding-normalizer';
 
