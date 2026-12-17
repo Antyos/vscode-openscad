@@ -106,7 +106,7 @@ export class Cheatsheet {
         while (this._disposables.length > 0) {
             const x = this._disposables.pop();
             if (x) {
-                x.dispose;
+                x.dispose();
             }
         }
     }
@@ -138,13 +138,15 @@ export class Cheatsheet {
 
         // Determine to show cheatsheet status bar icon based on extension config
         switch (Cheatsheet.config.displayInStatusBar) {
-            case 'always':
+            case 'always': {
                 showCsStatusBarItem = true;
                 break;
-            case 'openDoc':
+            }
+            case 'openDoc': {
                 showCsStatusBarItem = Cheatsheet.isAnyOpenDocumentScad();
                 break;
-            case 'activeDoc':
+            }
+            case 'activeDoc': {
                 // Check the languageId of the active text document
                 if (vscode.window.activeTextEditor) {
                     showCsStatusBarItem = Cheatsheet.isDocumentScad(
@@ -152,9 +154,11 @@ export class Cheatsheet {
                     );
                 }
                 break;
-            case 'never':
+            }
+            case 'never': {
                 showCsStatusBarItem = false;
                 break;
+            }
         }
 
         // Show or hide `Open Cheatsheet` button
@@ -223,19 +227,15 @@ export class Cheatsheet {
     /** True if there at least one open document of languageId `scad`? */
     private static isAnyOpenDocumentScad(): boolean {
         const openDocuments = vscode.workspace.textDocuments;
-        let isScadDocumentOpen = false;
-
-        // Iterate through open text documents
         for (const document of openDocuments) {
-            if (this.isDocumentScad(document))
-                // If document is of type 'scad' return true
-                isScadDocumentOpen = true;
+            if (this.isDocumentScad(document)) {
+                return true;
+            }
         }
-
-        return isScadDocumentOpen;
+        return false;
     }
 
-    /** True if a document languageId is `scad` */
+    /** True if a document.languageId is `scad` */
     private static isDocumentScad(document: vscode.TextDocument): boolean {
         // vscode.window.showInformationMessage("Doc: " + doc.fileName + "\nLang id: " + langId); // DEBUG
         return document.languageId === 'scad';

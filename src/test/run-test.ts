@@ -1,5 +1,4 @@
-/* eslint-disable unicorn/no-process-exit */
-/* eslint-disable unicorn/prefer-module */
+// We cannot use top level await unless we change the target to ES2022 or later
 
 import { runTests } from '@vscode/test-electron';
 import * as path from 'path';

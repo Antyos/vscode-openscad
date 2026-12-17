@@ -8,6 +8,9 @@ import * as child from 'child_process'; // node:child_process
 import { type } from 'os'; // node:os
 import { promisify } from 'util';
 
+// 'command-exists' is an older package and is declared with 'export =', so it
+// needs to use require() unless we turn on a TS flag.
+// eslint-disable-next-line @typescript-eslint/no-require-imports
 import commandExists = require('command-exists');
 import { realpath } from 'fs/promises';
 import { ExtensionContext } from 'vscode';
@@ -19,7 +22,7 @@ const execFile = promisify(child.execFile);
 const pathByPlatform = {
     Linux: 'openscad',
     Darwin: '/Applications/OpenSCAD.app/Contents/MacOS/OpenSCAD',
-    Windows_NT: 'C:\\Program Files\\Openscad\\openscad.exe',
+    Windows_NT: String.raw`C:\Program Files\Openscad\openscad.exe`,
 } as const;
 
 export interface OpenscadExecutable {
