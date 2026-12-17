@@ -1,5 +1,5 @@
 import eslint from '@eslint/js';
-import importPlugin from 'eslint-plugin-import';
+import importPlugin from 'eslint-plugin-import-x';
 import prettierRecommended from 'eslint-plugin-prettier/recommended';
 import simpleImportSortPlugin from 'eslint-plugin-simple-import-sort';
 import unicornPlugin from 'eslint-plugin-unicorn';
@@ -25,7 +25,7 @@ export default tseslint.config(
         },
 
         settings: {
-            'import/resolver': {
+            'import-x/resolver': {
                 typescript: { alwaysTryTypes: true },
             },
         },
@@ -48,9 +48,9 @@ export default tseslint.config(
             ],
 
             'simple-import-sort/exports': 'warn',
-            'import/first': 'error',
-            'import/newline-after-import': 'error',
-            'import/no-duplicates': 'error',
+            'import-x/first': 'error',
+            'import-x/newline-after-import': 'error',
+            'import-x/no-duplicates': 'error',
             'no-trailing-spaces': 'warn',
             'eol-last': ['warn', 'always'],
             // We don't need these disabled since we're now on Nodejs>16
