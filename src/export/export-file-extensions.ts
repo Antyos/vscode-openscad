@@ -80,12 +80,11 @@ const ExportExtensionsForSave_2026_11 = {
     PARAM: ['param'],
 } satisfies Record<string, ExportFileExtension[]>;
 
-
 /** Returns the exportable extensions supported by the executable version. */
 export function getExportFileExtensionList(
     executable: OpenscadExecutable | undefined
 ): readonly ExportFileExtension[] {
-    return executable?.version.isAtLeast({ major: 2026, minor: 11 }) ?? true
+    return (executable?.version.isAtLeast({ major: 2026, minor: 11 }) ?? true)
         ? ExportFileExtensionList_2026_11
         : ExportFileExtensionList_2021_01;
 }
@@ -94,7 +93,7 @@ export function getExportFileExtensionList(
 export function getExportExtensionsForSave(
     executable: OpenscadExecutable | undefined
 ): Record<string, ExportFileExtension[]> {
-    return executable?.version.isAtLeast({ major: 2026, minor: 11 }) ?? true
+    return (executable?.version.isAtLeast({ major: 2026, minor: 11 }) ?? true)
         ? ExportExtensionsForSave_2026_11
         : ExportExtensionsForSave_2021_01;
 }

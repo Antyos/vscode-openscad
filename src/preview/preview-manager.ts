@@ -116,7 +116,7 @@ export class PreviewManager {
         const exportFileExtensionList = getExportFileExtensionList(
             this.openscadExecutableManager.executable
         );
-        
+
         if (promptForFileExtension) {
             const pick = await vscode.window.showQuickPick(
                 exportFileExtensionList,
@@ -129,8 +129,7 @@ export class PreviewManager {
             return <ExportFileExtension>(
                 this.config.preferredExportFileExtension
             );
-        }
-        else if (!(fileExtension in exportFileExtensionList)) {
+        } else if (!(fileExtension in exportFileExtensionList)) {
             const message = `Invalid file extension: "${fileExtension}" for OpenSCAD version ${this.openscadExecutableManager.executable?.version.raw ?? 'unknown'}.`;
             this.loggingService.logError(message);
             vscode.window.showErrorMessage(message);
