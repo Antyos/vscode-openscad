@@ -126,14 +126,14 @@ export class PreviewManager {
         }
         // Get file extension from config
         else if (fileExtension === 'auto') {
-            if (!(fileExtension in exportFileExtensionList)) {
-                const message = `Invalid file extension: "${fileExtension}" for OpenSCAD version ${this.openscadExecutableManager.executable?.version}`;
-                this.loggingService.logError(message);
-                vscode.window.showErrorMessage(message);
-            }
             return <ExportFileExtension>(
                 this.config.preferredExportFileExtension
             );
+        }
+        else if (!(fileExtension in exportFileExtensionList)) {
+            const message = `Invalid file extension: "${fileExtension}" for OpenSCAD version ${this.openscadExecutableManager.executable?.version.raw ?? 'unknown'}.`;
+            this.loggingService.logError(message);
+            vscode.window.showErrorMessage(message);
         }
         return fileExtension;
     }
