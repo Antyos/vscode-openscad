@@ -31,6 +31,9 @@ jobs:
       - name: Install dependencies
         run: pnpm install
 
+      - name: Run linter
+        run: pnpm lint
+
       - name: Run update-grammar script
         run: pnpm run update-grammar
 
