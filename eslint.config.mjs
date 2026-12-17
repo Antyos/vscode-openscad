@@ -8,7 +8,7 @@ import tseslint from 'typescript-eslint';
 export default tseslint.config(
     { ignores: ['**/*.d.ts', 'dist/*'] },
     eslint.configs.recommended,
-    // eslint-disable-next-line import/no-named-as-default-member
+    // eslint-disable-next-line import-x/no-named-as-default-member
     tseslint.configs.recommended,
     prettierRecommended,
     importPlugin.flatConfigs.recommended,
