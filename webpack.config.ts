@@ -4,10 +4,9 @@ import * as path from 'node:path';
 import { Configuration, EnvironmentPlugin, ProvidePlugin } from 'webpack';
 
 // This doesn't work if it's not a require()
-// eslint-disable-next-line @typescript-eslint/no-var-requires, unicorn/prefer-module
+// eslint-disable-next-line @typescript-eslint/no-require-imports
 const extensionPackage = require('./package.json');
 
-// eslint-disable-next-line unicorn/prefer-module
 const projectRoot = __dirname;
 
 const nodeConfig: Configuration = {
@@ -71,7 +70,7 @@ const browserConfig: Configuration = {
     target: 'webworker',
     entry: {
         'extension.web': './src/extension.web.ts',
-        // 'test/suite/index': './src/web/test/suite/index.ts',
+        'test/suite/index': './src/web/test/suite/index.ts',
     },
     resolve: {
         ...nodeConfig.resolve,
@@ -84,5 +83,4 @@ const browserConfig: Configuration = {
     ],
 };
 
-// eslint-disable-next-line unicorn/prefer-module
 module.exports = [nodeConfig, browserConfig];

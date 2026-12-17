@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## \[Unreleased\]
 
 ### Added
 
@@ -10,6 +10,21 @@
 - `openscad.regions.enabled` configuration for enabling and disabling region folding and highlighting.
 - `openscad.regionForeground` theme color for customizing region markers.
 - Unit tests for tokenization, parsing, folding, and document caching.
+
+### Fixed
+
+- Version-aware export formats for OpenSCAD 2026.11 and newer, including `.obj`,
+  `.wrl`, `.pov`, and `.param`, as well as `.pdf` (which was mistakenly excluded
+  from previous versions of the extension). `.amf` remains available with older
+  OpenSCAD versions. (See PR: [#88](https://github.com/Antyos/vscode-openscad/pull/88)).
+  Fixes [#86](https://github.com/Antyos/vscode-openscad/issues/86).
+- Corrected the `import` snippet and restored the `let` snippet; removed the
+  obsolete `assign` snippet. (See PR: [#88](https://github.com/Antyos/vscode-openscad/pull/88)).
+  Fixes [#86](https://github.com/Antyos/vscode-openscad/issues/86).
+
+### Development
+
+- Bumped minimum VS Code version to 1.106.0
 
 ## [[1.3.2](https://github.com/Antyos/vscode-openscad/releases/tag/v1.3.2)] - (2025-01-30)
 

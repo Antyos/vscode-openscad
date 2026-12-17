@@ -10,9 +10,9 @@ import * as vscode from 'vscode';
 
 import { DEFAULT_CONFIG, ScadConfig } from 'src/config';
 import {
-    ExportExtensionsForSave,
     ExportFileExtension,
-    ExportFileExtensionList,
+    getExportExtensionsForSave,
+    getExportFileExtensionList,
 } from 'src/export/export-file-extensions';
 import { VariableResolver } from 'src/export/variable-resolver';
 import { LoggingService } from 'src/logging-service';
@@ -71,15 +71,15 @@ export class PreviewManager {
             ); // DEBUG
 
             // If uri not given, try opening activeTextEditor
-            if (!(uri instanceof vscode.Uri)) {
+            if (uri instanceof vscode.Uri) {
+                resource = uri;
+            } else {
                 const newUri = await this.getActiveEditorUri();
                 if (newUri) {
                     resource = newUri;
                 } else {
                     return;
                 }
-            } else {
-                resource = uri;
             }
 
             // Check if a new preview can be opened
@@ -112,9 +112,14 @@ export class PreviewManager {
             !fileExtension ||
             (fileExtension === 'auto' &&
                 this.config.preferredExportFileExtension === 'none');
+
+        const exportFileExtensionList = getExportFileExtensionList(
+            this.openscadExecutableManager.executable
+        );
+        
         if (promptForFileExtension) {
             const pick = await vscode.window.showQuickPick(
-                ExportFileExtensionList,
+                exportFileExtensionList,
                 { placeHolder: 'Select file extension for export' }
             );
             return <ExportFileExtension | undefined>pick;
@@ -124,6 +129,11 @@ export class PreviewManager {
             return <ExportFileExtension>(
                 this.config.preferredExportFileExtension
             );
+        }
+        else if (!(fileExtension in exportFileExtensionList)) {
+            const message = `Invalid file extension: "${fileExtension}" for OpenSCAD version ${this.openscadExecutableManager.executable?.version.raw ?? 'unknown'}.`;
+            this.loggingService.logError(message);
+            vscode.window.showErrorMessage(message);
         }
         return fileExtension;
     }
@@ -144,14 +154,14 @@ export class PreviewManager {
         for (const uri of Array.isArray(allUris) ? allUris : [mainUri]) {
             let resource: vscode.Uri;
             // If uri not given, try opening activeTextEditor
-            if (!(uri instanceof vscode.Uri)) {
+            if (uri instanceof vscode.Uri) {
+                resource = uri;
+            } else {
                 const newUri = await this.getActiveEditorUri();
                 if (!newUri) {
                     continue;
                 }
                 resource = newUri;
-            } else {
-                resource = uri;
             }
             await this.exportSingleFile(
                 resource,
@@ -234,7 +244,7 @@ export class PreviewManager {
             (resolve, reject) => {
                 fs.readFile(
                     resource.fsPath,
-                    'utf-8',
+                    'utf8',
                     (error: NodeJS.ErrnoException | null, data: string) => {
                         if (error) {
                             reject(error);
@@ -294,11 +304,13 @@ export class PreviewManager {
         // Check for message item
         if (selected instanceof MessageItem) {
             switch (selected) {
-                case mKillAll:
+                case mKillAll: {
                     this.killAll();
                     break;
-                default:
+                }
+                default: {
                     break;
+                }
             }
             return;
         }
@@ -480,7 +492,9 @@ export class PreviewManager {
         // Open save dialogue
         return await vscode.window.showSaveDialog({
             defaultUri: resourceNewExtension,
-            filters: ExportExtensionsForSave,
+            filters: getExportExtensionsForSave(
+                this.openscadExecutableManager.executable
+            ),
         });
     }
 
